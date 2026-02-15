@@ -1,0 +1,26 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"id": { "type": "string", "description": "unique extension id" },
+		"components": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "unique component id, will be appended onto the extension id"
+					},
+					"type": {
+						"anyOf": [{ "const": "bar" }],
+						"description": "the type of window this component supports"
+					}
+				},
+				"required": ["id", "type"],
+				"description": "A UI component that can be composed onto specific parts of the shell"
+			}
+		}
+	},
+	"required": ["id", "components"]
+}
