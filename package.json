@@ -11,19 +11,19 @@
 		"release": "changelogen --release"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.3.5",
+		"@biomejs/biome": "2.4.11",
 		"ags": "link:/usr/share/ags/js",
 		"changelogen": "^0.6.2",
 		"date-fns": "^4.1.0",
-		"gnim": "^1.8.2",
+		"gnim": "^1.9.1",
 		"klona": "^2.0.6",
 		"onchange": "^7.1.0",
-		"prettier": "^3.6.2",
-		"sass": "^1.94.0"
+		"prettier": "^3.8.2",
+		"sass": "^1.99.0"
 	},
-	"packageManager": "pnpm@10.15.1",
+	"packageManager": "pnpm@10.33.0",
 	"volta": {
 		"node": "24.7.0",
-		"pnpm": "10.15.1"
+		"pnpm": "10.33.0"
 	}
 }
