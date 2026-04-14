@@ -134,29 +134,26 @@ function WiFi() {
 	const activeAp = createBinding(network.wifi, 'activeAccessPoint');
 
 	const aps = createBinding(network.wifi, 'accessPoints').as((aps) => {
-		// const seenSSIDs = new Set<string>();
+		const ssidMap = new Map<string, AstalNetwork.AccessPoint>();
 
-		return aps
-			.filter((ap) => typeof ap.get_ssid() === 'string' && ap.ssid.length)
-			.sort((a, b) => {
-				const aKnown = knownBssids.get().has(a.bssid);
-				const bKnown = knownBssids.get().has(b.bssid);
+		for (const ap of aps) {
+			if (typeof ap.get_ssid() !== 'string' || !ap.ssid.length) continue;
 
-				// Previously connected networks first
-				if (aKnown && !bKnown) return -1;
-				if (!aKnown && bKnown) return 1;
+			const existing = ssidMap.get(ap.ssid);
+			if (!existing || ap.strength > existing.strength) {
+				ssidMap.set(ap.ssid, ap);
+			}
+		}
 
-				// Within each group, sort by signal strength
-				return b.strength - a.strength;
-			});
-		// .filter((ap) => {
-		// 	if (seenSSIDs.has(ap.ssid)) {
-		// 		return false;
-		// 	}
+		return Array.from(ssidMap.values()).toSorted((a, b) => {
+			const aKnown = knownBssids.peek().has(a.bssid);
+			const bKnown = knownBssids.peek().has(b.bssid);
 
-		// 	seenSSIDs.add(ap.ssid);
-		// 	return true;
-		// });
+			if (aKnown && !bKnown) return -1;
+			if (!aKnown && bKnown) return 1;
+
+			return b.strength - a.strength;
+		});
 	});
 
 	const scanning = createBinding(network.wifi, 'scanning');
