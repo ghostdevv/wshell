@@ -25,7 +25,6 @@ window.quick-settings {
 		transition: background-color 0.2s ease-in-out;
 
 		&.icon {
-			/* padding: 2px 6px; */
 			padding: 0px;
 			border-radius: 100px;
 			min-width: 1.8rem;
@@ -38,6 +37,14 @@ window.quick-settings {
 
 		&:hover {
 			background-color: theme.$background-tertiary;
+		}
+
+		&.active {
+			background-color: theme.$primary;
+
+			&:hover {
+				background-color: theme.$primary-hover;
+			}
 		}
 	}
 

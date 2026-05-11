@@ -4,6 +4,7 @@ import { PowerProfiles } from './PowerProfiles';
 import { Brightness } from './Brightness';
 import { MicVolume } from './MicVolume';
 import { Bluetooth } from './Bluetooth';
+import { Ulauncher } from './Ulauncher';
 import { Network } from './Network';
 import { TopBit } from './TopBit';
 import { Volume } from './Volume';
@@ -34,6 +35,7 @@ export default function QuickSettings(props: { monitor: Gdk.Monitor }) {
 					<Network />
 					<Bluetooth />
 					<PowerProfiles />
+					<Ulauncher />
 					<Keymap />
 				</box>
 			</box>
