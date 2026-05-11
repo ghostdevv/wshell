@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.1.13
+
+[compare changes](https://github.com/ghostdevv/wshell/compare/v0.1.12...v0.1.13)
+
+### 🚀 Enhancements
+
+- Quick ulauncher extension ([171d5bc](https://github.com/ghostdevv/wshell/commit/171d5bc))
+
+### 🩹 Fixes
+
+- Group aps ([590ff51](https://github.com/ghostdevv/wshell/commit/590ff51))
+- Remove accidental dep ([d33c799](https://github.com/ghostdevv/wshell/commit/d33c799))
+
+### 💅 Refactors
+
+- Bar extensions ([b1a564e](https://github.com/ghostdevv/wshell/commit/b1a564e))
+
+### ❤️ Contributors
+
+- Willow (GHOST) <git@willow.sh>
+
 ## v0.1.12
 
 [compare changes](https://github.com/ghostdevv/wshell/compare/v0.1.11...v0.1.12)
